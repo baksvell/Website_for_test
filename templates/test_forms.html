@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+
+{% block title %}Тестирование форм - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-warning text-dark p-5 rounded mb-4">
+            <h1 class="display-5">Тестирование форм</h1>
+            <p class="lead">Практикуйте различные сценарии тестирования форм</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-user-plus"></i> Тестовая форма регистрации</h5>
+            </div>
+            <div class="card-body">
+                <form id="test-registration-form" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="test-username" class="form-label">Имя пользователя *</label>
+                        <input type="text" class="form-control" id="test-username" name="username" required>
+                        <div class="invalid-feedback">Пожалуйста, введите имя пользователя</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="test-email" class="form-label">Email *</label>
+                        <input type="email" class="form-control" id="test-email" name="email" required>
+                        <div class="invalid-feedback">Пожалуйста, введите корректный email</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="test-password" class="form-label">Пароль *</label>
+                        <input type="password" class="form-control" id="test-password" name="password" required>
+                        <div class="invalid-feedback">Пароль должен содержать минимум 6 символов</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="test-confirm-password" class="form-label">Подтвердите пароль *</label>
+                        <input type="password" class="form-control" id="test-confirm-password" name="confirm_password" required>
+                        <div class="invalid-feedback">Пароли не совпадают</div>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="test-terms" required>
+                        <label class="form-check-label" for="test-terms">
+                            Согласен с условиями использования *
+                        </label>
+                        <div class="invalid-feedback">Необходимо согласиться с условиями</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm('test-registration-form')">Очистить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-envelope"></i> Тестовая контактная форма</h5>
+            </div>
+            <div class="card-body">
+                <form id="test-contact-form" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="test-name" class="form-label">Имя *</label>
+                        <input type="text" class="form-control" id="test-name" name="name" required>
+                        <div class="invalid-feedback">Пожалуйста, введите ваше имя</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="test-contact-email" class="form-label">Email *</label>
+                        <input type="email" class="form-control" id="test-contact-email" name="email" required>
+                        <div class="invalid-feedback">Пожалуйста, введите корректный email</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="test-subject" class="form-label">Тема *</label>
+                        <select class="form-select" id="test-subject" name="subject" required>
+                            <option value="">Выберите тему</option>
+                            <option value="general">Общие вопросы</option>
+                            <option value="support">Техническая поддержка</option>
+                            <option value="bug">Сообщить об ошибке</option>
+                            <option value="feature">Предложение функции</option>
+                            <option value="other">Другое</option>
+                        </select>
+                        <div class="invalid-feedback">Пожалуйста, выберите тему</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="test-message" class="form-label">Сообщение *</label>
+                        <textarea class="form-control" id="test-message" name="message" rows="4" required></textarea>
+                        <div class="invalid-feedback">Пожалуйста, введите сообщение</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Отправить</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearForm('test-contact-form')">Очистить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-bug"></i> Сценарии тестирования форм</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Позитивные тесты:</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pos1">
+                        <label class="form-check-label" for="pos1">Заполнение всех полей валидными данными</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pos2">
+                        <label class="form-check-label" for="pos2">Проверка успешной отправки формы</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pos3">
+                        <label class="form-check-label" for="pos3">Проверка перенаправления после отправки</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pos4">
+                        <label class="form-check-label" for="pos4">Проверка очистки формы</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5>Негативные тесты:</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="neg1">
+                        <label class="form-check-label" for="neg1">Отправка с пустыми обязательными полями</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="neg2">
+                        <label class="form-check-label" for="neg2">Невалидный формат email</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="neg3">
+                        <label class="form-check-label" for="neg3">Короткий пароль</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="neg4">
+                        <label class="form-check-label" for="neg4">Несовпадающие пароли</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-tools"></i> Инструменты для тестирования</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Быстрые тесты:</h6>
+                        <button class="btn btn-outline-primary btn-sm test-button" onclick="fillValidData()">Заполнить валидными данными</button>
+                        <button class="btn btn-outline-warning btn-sm test-button" onclick="fillInvalidData()">Заполнить невалидными данными</button>
+                        <button class="btn btn-outline-danger btn-sm test-button" onclick="clearAllForms()">Очистить все формы</button>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Тесты валидации:</h6>
+                        <button class="btn btn-outline-info btn-sm test-button" onclick="testEmailValidation()">Тест email валидации</button>
+                        <button class="btn btn-outline-info btn-sm test-button" onclick="testPasswordValidation()">Тест пароля</button>
+                        <button class="btn btn-outline-info btn-sm test-button" onclick="testRequiredFields()">Тест обязательных полей</button>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Результаты тестов:</h6>
+                        <div id="test-results" class="mt-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для результатов -->
+<div class="modal fade" id="testModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Результаты тестирования</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Результаты будут загружены сюда -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Функции для тестирования форм
+function clearForm(formId) {
+    document.getElementById(formId).reset();
+    const form = document.getElementById(formId);
+    form.classList.remove('was-validated');
+}
+
+function clearAllForms() {
+    clearForm('test-registration-form');
+    clearForm('test-contact-form');
+    showTestResult('Все формы очищены', 'info');
+}
+
+function fillValidData() {
+    // Заполнение формы регистрации
+    document.getElementById('test-username').value = 'testuser123';
+    document.getElementById('test-email').value = 'test@example.com';
+    document.getElementById('test-password').value = 'password123';
+    document.getElementById('test-confirm-password').value = 'password123';
+    document.getElementById('test-terms').checked = true;
+    
+    // Заполнение контактной формы
+    document.getElementById('test-name').value = 'Иван Иванов';
+    document.getElementById('test-contact-email').value = 'ivan@example.com';
+    document.getElementById('test-subject').value = 'general';
+    document.getElementById('test-message').value = 'Это тестовое сообщение для проверки формы.';
+    
+    showTestResult('Формы заполнены валидными данными', 'success');
+}
+
+function fillInvalidData() {
+    // Заполнение невалидными данными
+    document.getElementById('test-username').value = 'ab'; // слишком короткое
+    document.getElementById('test-email').value = 'invalid-email'; // невалидный email
+    document.getElementById('test-password').value = '123'; // слишком короткий пароль
+    document.getElementById('test-confirm-password').value = '456'; // несовпадающие пароли
+    document.getElementById('test-terms').checked = false; // не согласен с условиями
+    
+    showTestResult('Формы заполнены невалидными данными', 'warning');
+}
+
+function testEmailValidation() {
+    const testEmails = [
+        'valid@example.com',
+        'invalid-email',
+        'test@domain',
+        'user.name@domain.co.uk',
+        '@domain.com',
+        'user@',
+        'user@domain.',
+        'user..name@domain.com'
+    ];
+    
+    let results = '<h6>Результаты тестирования email:</h6><ul>';
+    testEmails.forEach(email => {
+        const isValid = testValidation.testEmail(email);
+        results += `<li>${email}: <span class="${isValid ? 'text-success' : 'text-danger'}">${isValid ? 'Валиден' : 'Невалиден'}</span></li>`;
+    });
+    results += '</ul>';
+    
+    showTestResult(results, 'info');
+}
+
+function testPasswordValidation() {
+    const testPasswords = [
+        'password123',
+        'Password123',
+        'PASSWORD123',
+        'password',
+        '123456',
+        'Pass1',
+        'Password',
+        'password123!@#'
+    ];
+    
+    let results = '<h6>Результаты тестирования паролей:</h6><ul>';
+    testPasswords.forEach(password => {
+        const validation = testValidation.testPassword(password);
+        const isValid = validation.isValid;
+        results += `<li>${password}: <span class="${isValid ? 'text-success' : 'text-danger'}">${isValid ? 'Валиден' : 'Невалиден'}</span></li>`;
+        if (!isValid) {
+            results += `<ul><li>Длина: ${validation.length ? '✓' : '✗'}</li>`;
+            results += `<li>Заглавные: ${validation.hasUpperCase ? '✓' : '✗'}</li>`;
+            results += `<li>Строчные: ${validation.hasLowerCase ? '✓' : '✗'}</li>`;
+            results += `<li>Цифры: ${validation.hasNumbers ? '✓' : '✗'}</li></ul>`;
+        }
+    });
+    results += '</ul>';
+    
+    showTestResult(results, 'info');
+}
+
+function testRequiredFields() {
+    const forms = ['test-registration-form', 'test-contact-form'];
+    let results = '<h6>Тестирование обязательных полей:</h6><ul>';
+    
+    forms.forEach(formId => {
+        const form = document.getElementById(formId);
+        const requiredFields = form.querySelectorAll('[required]');
+        
+        results += `<li><strong>${formId}:</strong></li><ul>`;
+        requiredFields.forEach(field => {
+            const isEmpty = !field.value.trim();
+            results += `<li>${field.name || field.id}: <span class="${isEmpty ? 'text-danger' : 'text-success'}">${isEmpty ? 'Пустое' : 'Заполнено'}</span></li>`;
+        });
+        results += '</ul>';
+    });
+    results += '</ul>';
+    
+    showTestResult(results, 'info');
+}
+
+function showTestResult(message, type) {
+    const resultsDiv = document.getElementById('test-results');
+    const alertClass = type === 'success' ? 'alert-success' : 
+                      type === 'warning' ? 'alert-warning' : 
+                      type === 'danger' ? 'alert-danger' : 'alert-info';
+    
+    resultsDiv.innerHTML = `<div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>`;
+    
+    // Автоматически скрыть через 5 секунд
+    setTimeout(() => {
+        const alert = resultsDiv.querySelector('.alert');
+        if (alert) {
+            const bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        }
+    }, 5000);
+}
+
+// Обработка отправки форм
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('.needs-validation');
+    
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (form.checkValidity()) {
+                showTestResult('Форма валидна и готова к отправке!', 'success');
+                
+                // Показать модальное окно с результатами
+                const formData = new FormData(form);
+                let results = '<h6>Данные формы:</h6><ul>';
+                for (let [key, value] of formData.entries()) {
+                    results += `<li><strong>${key}:</strong> ${value}</li>`;
+                }
+                results += '</ul>';
+                
+                document.getElementById('modal-body').innerHTML = results;
+                testUI.showModal('testModal');
+            } else {
+                showTestResult('Форма содержит ошибки валидации', 'danger');
+            }
+            
+            form.classList.add('was-validated');
+        });
+    });
+    
+    // Сохранение состояния чекбоксов
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        const savedState = localStorage.getItem(checkbox.id);
+        if (savedState === 'true') {
+            checkbox.checked = true;
+        }
+        
+        checkbox.addEventListener('change', function() {
+            localStorage.setItem(this.id, this.checked);
+        });
+    });
+});
+</script>
+{% endblock %}

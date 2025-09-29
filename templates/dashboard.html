@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Панель управления - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+            <h1 class="display-5">Добро пожаловать, {{ user.username }}!</h1>
+            <p class="lead">Панель управления пользователя</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-user fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Профиль пользователя</h5>
+                <p class="card-text">Управление личными данными</p>
+                <button class="btn btn-primary" onclick="showUserInfo()">Просмотреть</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-cog fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Настройки</h5>
+                <p class="card-text">Настройки аккаунта и предпочтения</p>
+                <button class="btn btn-success" onclick="showSettings()">Настроить</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-bar fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Статистика</h5>
+                <p class="card-text">Статистика активности пользователя</p>
+                <button class="btn btn-info" onclick="showStatistics()">Просмотреть</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-bug"></i> Сценарии тестирования для панели управления</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Функциональное тестирование:</h6>
+                        <ul>
+                            <li>Проверка отображения данных пользователя</li>
+                            <li>Тестирование навигации по панели</li>
+                            <li>Проверка кнопок и ссылок</li>
+                            <li>Тестирование модальных окон</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Тестирование безопасности:</h6>
+                        <ul>
+                            <li>Проверка авторизации</li>
+                            <li>Тестирование сессий</li>
+                            <li>Проверка доступа к данным</li>
+                            <li>Тестирование выхода из системы</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно с информацией о пользователе -->
+<div class="modal fade" id="userInfoModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Информация о пользователе</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+                        <p><strong>Email:</strong> {{ user.email }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Дата регистрации:</strong> {{ user.created_at.strftime('%d.%m.%Y') }}</p>
+                        <p><strong>Статус:</strong> 
+                            <span class="badge bg-{{ 'success' if user.is_active else 'danger' }}">
+                                {{ 'Активен' if user.is_active else 'Заблокирован' }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно настроек -->
+<div class="modal fade" id="settingsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Настройки</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="theme" class="form-label">Тема оформления</label>
+                        <select class="form-select" id="theme">
+                            <option value="light">Светлая</option>
+                            <option value="dark">Темная</option>
+                            <option value="auto">Автоматически</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="language" class="form-label">Язык</label>
+                        <select class="form-select" id="language">
+                            <option value="ru">Русский</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="notifications">
+                        <label class="form-check-label" for="notifications">
+                            Уведомления
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary">Сохранить</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно статистики -->
+<div class="modal fade" id="statisticsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Статистика активности</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">Входы в систему</h5>
+                                <h3 class="text-primary">15</h3>
+                                <p class="card-text">За последний месяц</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title text-success">Время в системе</h5>
+                                <h3 class="text-success">2ч 30м</h3>
+                                <p class="card-text">Сегодня</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title text-info">Действия</h5>
+                                <h3 class="text-info">47</h3>
+                                <p class="card-text">За сегодня</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showUserInfo() {
+    testUI.showModal('userInfoModal');
+}
+
+function showSettings() {
+    testUI.showModal('settingsModal');
+}
+
+function showStatistics() {
+    testUI.showModal('statisticsModal');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Загрузка статистики
+    testAjax.getData('/api/test-data', function(error, data) {
+        if (!error && data) {
+            console.log('Статистика загружена:', data);
+        }
+    });
+});
+</script>
+{% endblock %}

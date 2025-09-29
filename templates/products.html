@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+
+{% block title %}Товары - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-success text-white p-5 rounded mb-4">
+            <h1 class="display-5">Каталог товаров</h1>
+            <p class="lead">Практикуйте тестирование каталога, поиска и фильтрации</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-filter"></i> Фильтры</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="category-filter" class="form-label">Категория</label>
+                    <select class="form-select" id="category-filter" onchange="filterProducts()">
+                        <option value="all">Все категории</option>
+                        <option value="electronics">Электроника</option>
+                        <option value="books">Книги</option>
+                        <option value="clothing">Одежда</option>
+                        <option value="home">Дом и сад</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="price-min" class="form-label">Цена от</label>
+                    <input type="number" class="form-control" id="price-min" placeholder="0" onchange="filterProducts()">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="price-max" class="form-label">Цена до</label>
+                    <input type="number" class="form-control" id="price-max" placeholder="100000" onchange="filterProducts()">
+                </div>
+                
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="in-stock" onchange="filterProducts()">
+                    <label class="form-check-label" for="in-stock">
+                        Только в наличии
+                    </label>
+                </div>
+                
+                <button class="btn btn-secondary btn-sm" onclick="clearFilters()">Очистить фильтры</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text" class="form-control" id="search-input" placeholder="Поиск товаров...">
+                    <button class="btn btn-outline-secondary" type="button" onclick="searchProducts()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex justify-content-end">
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-outline-secondary" onclick="sortProducts('name')">
+                            <i class="fas fa-sort-alpha-down"></i> По названию
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="sortProducts('price')">
+                            <i class="fas fa-sort-numeric-down"></i> По цене
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="products-container">
+            <div class="row" id="products-grid">
+                {% for product in products %}
+                <div class="col-md-4 mb-4 product-card" data-category="{{ product.category }}" data-price="{{ product.price }}" data-stock="{{ product.in_stock }}">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text">{{ product.description }}</p>
+                            <div class="mb-2">
+                                <span class="badge bg-primary">{{ product.category }}</span>
+                                {% if product.in_stock %}
+                                    <span class="badge bg-success">В наличии</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Нет в наличии</span>
+                                {% endif %}
+                            </div>
+                            <h6 class="text-primary">{{ product.price }} ₽</h6>
+                        </div>
+                        <div class="card-footer">
+                            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-eye"></i> Подробнее
+                            </a>
+                            <button class="btn btn-success btn-sm" onclick="addToCart({{ product.id }})" {{ 'disabled' if not product.in_stock else '' }}>
+                                <i class="fas fa-cart-plus"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div id="no-products" class="text-center mt-5" style="display: none;">
+            <i class="fas fa-search fa-3x text-muted mb-3"></i>
+            <h5 class="text-muted">Товары не найдены</h5>
+            <p class="text-muted">Попробуйте изменить параметры поиска или фильтры</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-bug"></i> Сценарии тестирования каталога</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Функциональное тестирование:</h5>
+                    <ul>
+                        <li>Отображение списка товаров</li>
+                        <li>Поиск по названию</li>
+                        <li>Фильтрация по категориям</li>
+                        <li>Фильтрация по цене</li>
+                        <li>Сортировка товаров</li>
+                        <li>Просмотр деталей товара</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>UI/UX тестирование:</h5>
+                    <ul>
+                        <li>Адаптивность на мобильных устройствах</li>
+                        <li>Удобство навигации</li>
+                        <li>Скорость загрузки</li>
+                        <li>Отображение состояний (загрузка, ошибка)</li>
+                        <li>Доступность для людей с ограниченными возможностями</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно корзины -->
+<div class="modal fade" id="cartModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Корзина</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items">
+                    <p class="text-muted">Корзина пуста</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-primary" onclick="checkout()">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let cart = [];
+let allProducts = [];
+
+// Инициализация
+document.addEventListener('DOMContentLoaded', function() {
+    // Сохранение всех товаров для фильтрации
+    const productCards = document.querySelectorAll('.product-card');
+    allProducts = Array.from(productCards).map(card => ({
+        element: card,
+        name: card.querySelector('.card-title').textContent,
+        category: card.dataset.category,
+        price: parseFloat(card.dataset.price),
+        inStock: card.dataset.stock === 'True'
+    }));
+    
+    // Обработка Enter в поле поиска
+    document.getElementById('search-input').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            searchProducts();
+        }
+    });
+});
+
+function searchProducts() {
+    const searchTerm = document.getElementById('search-input').value.toLowerCase();
+    const categoryFilter = document.getElementById('category-filter').value;
+    const priceMin = parseFloat(document.getElementById('price-min').value) || 0;
+    const priceMax = parseFloat(document.getElementById('price-max').value) || Infinity;
+    const inStockOnly = document.getElementById('in-stock').checked;
+    
+    let visibleCount = 0;
+    
+    allProducts.forEach(product => {
+        const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+        const matchesCategory = categoryFilter === 'all' || product.category === categoryFilter;
+        const matchesPrice = product.price >= priceMin && product.price <= priceMax;
+        const matchesStock = !inStockOnly || product.inStock;
+        
+        const isVisible = matchesSearch && matchesCategory && matchesPrice && matchesStock;
+        
+        product.element.style.display = isVisible ? 'block' : 'none';
+        if (isVisible) visibleCount++;
+    });
+    
+    // Показать/скрыть сообщение "Товары не найдены"
+    const noProductsDiv = document.getElementById('no-products');
+    if (visibleCount === 0) {
+        noProductsDiv.style.display = 'block';
+    } else {
+        noProductsDiv.style.display = 'none';
+    }
+}
+
+function filterProducts() {
+    searchProducts(); // Используем ту же функцию для фильтрации
+}
+
+function clearFilters() {
+    document.getElementById('search-input').value = '';
+    document.getElementById('category-filter').value = 'all';
+    document.getElementById('price-min').value = '';
+    document.getElementById('price-max').value = '';
+    document.getElementById('in-stock').checked = false;
+    searchProducts();
+}
+
+function sortProducts(sortBy) {
+    const container = document.getElementById('products-grid');
+    const products = Array.from(container.children);
+    
+    products.sort((a, b) => {
+        if (sortBy === 'name') {
+            const nameA = a.querySelector('.card-title').textContent;
+            const nameB = b.querySelector('.card-title').textContent;
+            return nameA.localeCompare(nameB);
+        } else if (sortBy === 'price') {
+            const priceA = parseFloat(a.dataset.price);
+            const priceB = parseFloat(b.dataset.price);
+            return priceA - priceB;
+        }
+    });
+    
+    // Переупорядочить элементы
+    products.forEach(product => container.appendChild(product));
+}
+
+function addToCart(productId) {
+    const product = allProducts.find(p => p.element.dataset.productId == productId);
+    if (product) {
+        cart.push({
+            id: productId,
+            name: product.name,
+            price: product.price
+        });
+        
+        testUI.showNotification(`Товар "${product.name}" добавлен в корзину`, 'success');
+        updateCartDisplay();
+    }
+}
+
+function updateCartDisplay() {
+    const cartItems = document.getElementById('cart-items');
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="text-muted">Корзина пуста</p>';
+    } else {
+        let html = '<ul class="list-group">';
+        let total = 0;
+        
+        cart.forEach(item => {
+            html += `<li class="list-group-item d-flex justify-content-between">
+                <span>${item.name}</span>
+                <span>${item.price} ₽</span>
+            </li>`;
+            total += item.price;
+        });
+        
+        html += `<li class="list-group-item d-flex justify-content-between fw-bold">
+            <span>Итого:</span>
+            <span>${total} ₽</span>
+        </li></ul>`;
+        
+        cartItems.innerHTML = html;
+    }
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        testUI.showNotification('Корзина пуста', 'warning');
+        return;
+    }
+    
+    testUI.showNotification('Заказ оформлен! (Это демо-версия)', 'success');
+    cart = [];
+    updateCartDisplay();
+    testUI.hideModal('cartModal');
+}
+
+// Показать корзину
+function showCart() {
+    updateCartDisplay();
+    testUI.showModal('cartModal');
+}
+</script>
+{% endblock %}

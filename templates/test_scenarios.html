@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}Сценарии тестирования - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-info text-white p-5 rounded mb-4">
+            <h1 class="display-5">Сценарии тестирования</h1>
+            <p class="lead">Выберите тип тестирования для практики</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-clipboard-list fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Функциональное тестирование</h5>
+                <p class="card-text">Тестирование основных функций сайта: формы, навигация, поиск.</p>
+                <a href="{{ url_for('test_forms') }}" class="btn btn-primary">Начать тестирование</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Валидация данных</h5>
+                <p class="card-text">Тестирование валидации форм, обработки ошибок, безопасности.</p>
+                <a href="{{ url_for('test_validation') }}" class="btn btn-success">Начать тестирование</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-sync-alt fa-3x text-warning mb-3"></i>
+                <h5 class="card-title">AJAX тестирование</h5>
+                <p class="card-text">Тестирование асинхронных запросов, API, динамического контента.</p>
+                <a href="{{ url_for('test_ajax') }}" class="btn btn-warning">Начать тестирование</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                <h5 class="card-title">Обработка ошибок</h5>
+                <p class="card-text">Тестирование различных типов ошибок и их обработки.</p>
+                <a href="{{ url_for('test_errors') }}" class="btn btn-danger">Начать тестирование</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-list-check"></i> Чек-лист для тестирования</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Smoke тесты (быстрая проверка):</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="smoke1">
+                        <label class="form-check-label" for="smoke1">Сайт загружается</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="smoke2">
+                        <label class="form-check-label" for="smoke2">Навигация работает</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="smoke3">
+                        <label class="form-check-label" for="smoke3">Формы отображаются</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="smoke4">
+                        <label class="form-check-label" for="smoke4">Ссылки работают</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5>Regression тесты (проверка после изменений):</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="reg1">
+                        <label class="form-check-label" for="reg1">Регистрация пользователя</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="reg2">
+                        <label class="form-check-label" for="reg2">Вход в систему</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="reg3">
+                        <label class="form-check-label" for="reg3">Отправка контактной формы</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="reg4">
+                        <label class="form-check-label" for="reg4">Поиск товаров</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-tools"></i> Инструменты для тестирования</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Автоматизированное тестирование:</h6>
+                        <ul>
+                            <li><strong>Selenium WebDriver</strong> - для UI тестов</li>
+                            <li><strong>Pytest</strong> - для Python тестов</li>
+                            <li><strong>Postman</strong> - для API тестов</li>
+                            <li><strong>Jest</strong> - для JavaScript тестов</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Ручное тестирование:</h6>
+                        <ul>
+                            <li><strong>Chrome DevTools</strong> - для отладки</li>
+                            <li><strong>Lighthouse</strong> - для аудита</li>
+                            <li><strong>WAVE</strong> - для доступности</li>
+                            <li><strong>GTmetrix</strong> - для производительности</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Тестирование безопасности:</h6>
+                        <ul>
+                            <li><strong>OWASP ZAP</strong> - сканер уязвимостей</li>
+                            <li><strong>Burp Suite</strong> - тестирование безопасности</li>
+                            <li><strong>SQLMap</strong> - тестирование SQL инъекций</li>
+                            <li><strong>XSSer</strong> - тестирование XSS</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-chart-line"></i> Метрики тестирования</h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">Покрытие кода</h5>
+                            <h3 class="text-primary">85%</h3>
+                            <p class="card-text">Процент кода, покрытого тестами</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title text-success">Успешные тесты</h5>
+                            <h3 class="text-success">92%</h3>
+                            <p class="card-text">Процент прошедших тестов</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title text-warning">Время выполнения</h5>
+                            <h3 class="text-warning">2.3с</h3>
+                            <p class="card-text">Среднее время выполнения тестов</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">Найдено багов</h5>
+                            <h3 class="text-info">15</h3>
+                            <p class="card-text">Количество найденных дефектов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Сохранение состояния чекбоксов
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    
+    checkboxes.forEach(checkbox => {
+        const savedState = localStorage.getItem(checkbox.id);
+        if (savedState === 'true') {
+            checkbox.checked = true;
+        }
+        
+        checkbox.addEventListener('change', function() {
+            localStorage.setItem(this.id, this.checked);
+        });
+    });
+    
+    // Подсчет прогресса
+    function updateProgress() {
+        const total = checkboxes.length;
+        const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+        const progress = Math.round((checked / total) * 100);
+        
+        // Создаем или обновляем индикатор прогресса
+        let progressBar = document.getElementById('progress-bar');
+        if (!progressBar) {
+            const progressContainer = document.createElement('div');
+            progressContainer.className = 'mt-3';
+            progressContainer.innerHTML = `
+                <div class="progress">
+                    <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                </div>
+                <small class="text-muted">Прогресс тестирования: <span id="progress-text">0%</span></small>
+            `;
+            document.querySelector('.test-section').appendChild(progressContainer);
+            progressBar = document.getElementById('progress-bar');
+        }
+        
+        progressBar.style.width = progress + '%';
+        document.getElementById('progress-text').textContent = progress + '%';
+        
+        if (progress === 100) {
+            progressBar.classList.add('bg-success');
+            testUI.showNotification('Поздравляем! Все тесты выполнены!', 'success');
+        }
+    }
+    
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', updateProgress);
+    });
+    
+    updateProgress();
+});
+</script>
+{% endblock %}

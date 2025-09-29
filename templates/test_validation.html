@@ -1,0 +1,407 @@
+{% extends "base.html" %}
+
+{% block title %}Тестирование валидации - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-success text-white p-5 rounded mb-4">
+            <h1 class="display-5">Тестирование валидации</h1>
+            <p class="lead">Практикуйте тестирование валидации данных и обработки ошибок</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-shield-alt"></i> Валидация форм</h5>
+            </div>
+            <div class="card-body">
+                <form id="validation-form" class="needs-validation" novalidate>
+                    <div class="mb-3">
+                        <label for="val-email" class="form-label">Email *</label>
+                        <input type="email" class="form-control" id="val-email" required>
+                        <div class="invalid-feedback">Введите корректный email адрес</div>
+                        <div class="valid-feedback">Email выглядит корректно!</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="val-phone" class="form-label">Телефон</label>
+                        <input type="tel" class="form-control" id="val-phone" pattern="[\+]?[1-9][\d]{0,15}">
+                        <div class="invalid-feedback">Введите корректный номер телефона</div>
+                        <div class="valid-feedback">Номер телефона корректный!</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="val-password" class="form-label">Пароль *</label>
+                        <input type="password" class="form-control" id="val-password" minlength="6" required>
+                        <div class="invalid-feedback">Пароль должен содержать минимум 6 символов</div>
+                        <div class="valid-feedback">Пароль соответствует требованиям!</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="val-age" class="form-label">Возраст</label>
+                        <input type="number" class="form-control" id="val-age" min="18" max="120">
+                        <div class="invalid-feedback">Возраст должен быть от 18 до 120 лет</div>
+                        <div class="valid-feedback">Возраст корректный!</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="val-url" class="form-label">Веб-сайт</label>
+                        <input type="url" class="form-control" id="val-url">
+                        <div class="invalid-feedback">Введите корректный URL</div>
+                        <div class="valid-feedback">URL корректный!</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Проверить валидацию</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearValidationForm()">Очистить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-bug"></i> Тестирование валидации</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Быстрые тесты:</h6>
+                    <button class="btn btn-success btn-sm" onclick="testValidData()">Валидные данные</button>
+                    <button class="btn btn-warning btn-sm" onclick="testInvalidData()">Невалидные данные</button>
+                    <button class="btn btn-info btn-sm" onclick="testBoundaryValues()">Граничные значения</button>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Тесты безопасности:</h6>
+                    <button class="btn btn-danger btn-sm" onclick="testXSS()">XSS атаки</button>
+                    <button class="btn btn-danger btn-sm" onclick="testSQLInjection()">SQL инъекции</button>
+                    <button class="btn btn-danger btn-sm" onclick="testSpecialChars()">Специальные символы</button>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Результаты тестов:</h6>
+                    <div id="validation-results" class="mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-list-check"></i> Чек-лист валидации</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="val1">
+                    <label class="form-check-label" for="val1">Проверка обязательных полей</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="val2">
+                    <label class="form-check-label" for="val2">Валидация формата email</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="val3">
+                    <label class="form-check-label" for="val3">Проверка длины пароля</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="val4">
+                    <label class="form-check-label" for="val4">Валидация числовых значений</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="val5">
+                    <label class="form-check-label" for="val5">Проверка URL формата</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="val6">
+                    <label class="form-check-label" for="val6">Обработка специальных символов</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-exclamation-triangle"></i> Типы ошибок валидации</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Клиентская валидация:</h6>
+                    <ul>
+                        <li>HTML5 атрибуты (required, pattern, min, max)</li>
+                        <li>JavaScript валидация</li>
+                        <li>Визуальная обратная связь</li>
+                        <li>Предотвращение отправки невалидных форм</li>
+                    </ul>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Серверная валидация:</h6>
+                    <ul>
+                        <li>Повторная проверка всех данных</li>
+                        <li>Защита от обхода клиентской валидации</li>
+                        <li>Безопасная обработка ошибок</li>
+                        <li>Логирование попыток атак</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-shield-alt"></i> Тестирование безопасности</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-danger">XSS атаки</h5>
+                            <p class="card-text">Тестирование защиты от межсайтового скриптинга</p>
+                            <button class="btn btn-danger btn-sm" onclick="testXSSAttacks()">Запустить тесты</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-warning">SQL инъекции</h5>
+                            <p class="card-text">Проверка защиты от SQL инъекций</p>
+                            <button class="btn btn-warning btn-sm" onclick="testSQLInjectionAttacks()">Запустить тесты</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-info">CSRF атаки</h5>
+                            <p class="card-text">Тестирование защиты от CSRF атак</p>
+                            <button class="btn btn-info btn-sm" onclick="testCSRFProtection()">Запустить тесты</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Функции для тестирования валидации
+function testValidData() {
+    document.getElementById('val-email').value = 'test@example.com';
+    document.getElementById('val-phone').value = '+7 (999) 123-45-67';
+    document.getElementById('val-password').value = 'password123';
+    document.getElementById('val-age').value = '25';
+    document.getElementById('val-url').value = 'https://example.com';
+    
+    showValidationResult('Форма заполнена валидными данными', 'success');
+}
+
+function testInvalidData() {
+    document.getElementById('val-email').value = 'invalid-email';
+    document.getElementById('val-phone').value = '123';
+    document.getElementById('val-password').value = '123';
+    document.getElementById('val-age').value = '15';
+    document.getElementById('val-url').value = 'not-a-url';
+    
+    showValidationResult('Форма заполнена невалидными данными', 'warning');
+}
+
+function testBoundaryValues() {
+    const tests = [
+        { field: 'val-email', value: 'a@b.co', description: 'Минимальный валидный email' },
+        { field: 'val-password', value: '123456', description: 'Минимальная длина пароля' },
+        { field: 'val-age', value: '18', description: 'Минимальный возраст' },
+        { field: 'val-age', value: '120', description: 'Максимальный возраст' }
+    ];
+    
+    let results = '<h6>Тестирование граничных значений:</h6><ul>';
+    tests.forEach(test => {
+        const field = document.getElementById(test.field);
+        field.value = test.value;
+        const isValid = field.checkValidity();
+        results += `<li>${test.description}: <span class="${isValid ? 'text-success' : 'text-danger'}">${isValid ? 'Валидно' : 'Невалидно'}</span></li>`;
+    });
+    results += '</ul>';
+    
+    showValidationResult(results, 'info');
+}
+
+function testXSS() {
+    const xssPayloads = [
+        '<script>alert("XSS")</script>',
+        'javascript:alert("XSS")',
+        '<img src=x onerror=alert("XSS")>',
+        '<svg onload=alert("XSS")>',
+        '"><script>alert("XSS")</script>'
+    ];
+    
+    let results = '<h6>Тестирование XSS атак:</h6><ul>';
+    xssPayloads.forEach(payload => {
+        results += `<li>${payload}: <span class="text-warning">Проверьте, что скрипт не выполнился</span></li>`;
+    });
+    results += '</ul>';
+    
+    showValidationResult(results, 'warning');
+}
+
+function testSQLInjection() {
+    const sqlPayloads = [
+        "'; DROP TABLE users; --",
+        "' OR '1'='1",
+        "admin'--",
+        "' UNION SELECT * FROM users--",
+        "1' OR 1=1--"
+    ];
+    
+    let results = '<h6>Тестирование SQL инъекций:</h6><ul>';
+    sqlPayloads.forEach(payload => {
+        results += `<li>${payload}: <span class="text-warning">Проверьте, что запрос не выполнился</span></li>`;
+    });
+    results += '</ul>';
+    
+    showValidationResult(results, 'warning');
+}
+
+function testSpecialChars() {
+    const specialChars = [
+        '!@#$%^&*()',
+        '<>{}[]|\\',
+        'абвгдеёжзийклмнопрстуфхцчшщъыьэюя',
+        '🚀🎉💻',
+        'null\0undefined',
+        '   spaces   '
+    ];
+    
+    let results = '<h6>Тестирование специальных символов:</h6><ul>';
+    specialChars.forEach(chars => {
+        results += `<li>${chars}: <span class="text-info">Проверьте обработку</span></li>`;
+    });
+    results += '</ul>';
+    
+    showValidationResult(results, 'info');
+}
+
+function testXSSAttacks() {
+    const xssTests = [
+        { input: '<script>alert("XSS")</script>', expected: 'Экранирован' },
+        { input: 'javascript:alert("XSS")', expected: 'Заблокирован' },
+        { input: '<img src=x onerror=alert("XSS")>', expected: 'Экранирован' }
+    ];
+    
+    let results = '<h6>Результаты тестирования XSS:</h6><ul>';
+    xssTests.forEach(test => {
+        results += `<li>Вход: ${test.input}<br>Ожидается: ${test.expected}</li>`;
+    });
+    results += '</ul>';
+    
+    showValidationResult(results, 'info');
+}
+
+function testSQLInjectionAttacks() {
+    const sqlTests = [
+        { input: "'; DROP TABLE users; --", expected: 'Заблокирован' },
+        { input: "' OR '1'='1", expected: 'Заблокирован' },
+        { input: "admin'--", expected: 'Заблокирован' }
+    ];
+    
+    let results = '<h6>Результаты тестирования SQL инъекций:</h6><ul>';
+    sqlTests.forEach(test => {
+        results += `<li>Вход: ${test.input}<br>Ожидается: ${test.expected}</li>`;
+    });
+    results += '</ul>';
+    
+    showValidationResult(results, 'info');
+}
+
+function testCSRFProtection() {
+    const csrfTests = [
+        'Проверка наличия CSRF токена',
+        'Валидация токена на сервере',
+        'Проверка SameSite cookies',
+        'Тестирование CORS политики'
+    ];
+    
+    let results = '<h6>Результаты тестирования CSRF защиты:</h6><ul>';
+    csrfTests.forEach(test => {
+        results += `<li>${test}: <span class="text-info">Требует проверки</span></li>`;
+    });
+    results += '</ul>';
+    
+    showValidationResult(results, 'info');
+}
+
+function clearValidationForm() {
+    document.getElementById('validation-form').reset();
+    const form = document.getElementById('validation-form');
+    form.classList.remove('was-validated');
+    showValidationResult('Форма очищена', 'info');
+}
+
+function showValidationResult(message, type) {
+    const resultsDiv = document.getElementById('validation-results');
+    const alertClass = type === 'success' ? 'alert-success' : 
+                      type === 'warning' ? 'alert-warning' : 
+                      type === 'danger' ? 'alert-danger' : 'alert-info';
+    
+    resultsDiv.innerHTML = `<div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>`;
+}
+
+// Инициализация
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('validation-form');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (form.checkValidity()) {
+            showValidationResult('Все поля валидны!', 'success');
+        } else {
+            showValidationResult('Форма содержит ошибки валидации', 'danger');
+        }
+        
+        form.classList.add('was-validated');
+    });
+    
+    // Валидация в реальном времени
+    const inputs = form.querySelectorAll('input');
+    inputs.forEach(input => {
+        input.addEventListener('input', function() {
+            if (this.checkValidity()) {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            } else {
+                this.classList.remove('is-valid');
+                this.classList.add('is-invalid');
+            }
+        });
+    });
+    
+    // Сохранение состояния чекбоксов
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        const savedState = localStorage.getItem(checkbox.id);
+        if (savedState === 'true') {
+            checkbox.checked = true;
+        }
+        
+        checkbox.addEventListener('change', function() {
+            localStorage.setItem(this.id, this.checked);
+        });
+    });
+});
+</script>
+{% endblock %}

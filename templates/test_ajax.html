@@ -1,0 +1,507 @@
+{% extends "base.html" %}
+
+{% block title %}AJAX тестирование - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-info text-white p-5 rounded mb-4">
+            <h1 class="display-5">AJAX тестирование</h1>
+            <p class="lead">Практикуйте тестирование асинхронных запросов и API</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-sync-alt"></i> Тестирование AJAX запросов</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <button class="btn btn-primary" onclick="testGetRequest()">
+                        <i class="fas fa-download"></i> GET запрос
+                    </button>
+                    <button class="btn btn-success" onclick="testPostRequest()">
+                        <i class="fas fa-upload"></i> POST запрос
+                    </button>
+                    <button class="btn btn-warning" onclick="testErrorHandling()">
+                        <i class="fas fa-exclamation-triangle"></i> Тест ошибок
+                    </button>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="ajax-url" class="form-label">URL для тестирования:</label>
+                    <input type="text" class="form-control" id="ajax-url" value="/api/test-data" placeholder="Введите URL">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="ajax-data" class="form-label">Данные для POST запроса:</label>
+                    <textarea class="form-control" id="ajax-data" rows="3" placeholder='{"key": "value"}'></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <button class="btn btn-info" onclick="customAjaxRequest()">
+                        <i class="fas fa-play"></i> Выполнить запрос
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-line"></i> Результаты запросов</h5>
+            </div>
+            <div class="card-body">
+                <div id="ajax-results" class="mb-3">
+                    <p class="text-muted">Результаты запросов будут отображаться здесь</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Статус соединения:</h6>
+                    <span id="connection-status" class="badge bg-secondary">Неизвестно</span>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Время последнего запроса:</h6>
+                    <span id="last-request-time" class="text-muted">-</span>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Количество запросов:</h6>
+                    <span id="request-count" class="badge bg-primary">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-database"></i> API Endpoints</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">GET /api/test-data</h6>
+                            <small>Статистика сайта</small>
+                        </div>
+                        <p class="mb-1">Возвращает количество пользователей, сообщений и товаров</p>
+                        <button class="btn btn-sm btn-outline-primary" onclick="testApiEndpoint('/api/test-data')">Тестировать</button>
+                    </div>
+                    
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">GET /api/products</h6>
+                            <small>Список товаров</small>
+                        </div>
+                        <p class="mb-1">Возвращает список всех товаров в JSON формате</p>
+                        <button class="btn btn-sm btn-outline-primary" onclick="testApiEndpoint('/api/products')">Тестировать</button>
+                    </div>
+                    
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">POST /api/test-data</h6>
+                            <small>Тестовые данные</small>
+                        </div>
+                        <p class="mb-1">Принимает JSON данные и возвращает их обратно</p>
+                        <button class="btn btn-sm btn-outline-success" onclick="testPostEndpoint()">Тестировать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-tools"></i> Инструменты тестирования</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Нагрузочное тестирование:</h6>
+                    <button class="btn btn-warning btn-sm" onclick="loadTest(5)">5 запросов</button>
+                    <button class="btn btn-warning btn-sm" onclick="loadTest(10)">10 запросов</button>
+                    <button class="btn btn-warning btn-sm" onclick="loadTest(20)">20 запросов</button>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Тестирование таймаутов:</h6>
+                    <button class="btn btn-info btn-sm" onclick="testTimeout(1000)">1 сек</button>
+                    <button class="btn btn-info btn-sm" onclick="testTimeout(3000)">3 сек</button>
+                    <button class="btn btn-info btn-sm" onclick="testTimeout(5000)">5 сек</button>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Тестирование ошибок:</h6>
+                    <button class="btn btn-danger btn-sm" onclick="test404Error()">404 ошибка</button>
+                    <button class="btn btn-danger btn-sm" onclick="test500Error()">500 ошибка</button>
+                    <button class="btn btn-danger btn-sm" onclick="testNetworkError()">Сетевая ошибка</button>
+                </div>
+                
+                <div class="mb-3">
+                    <h6>Очистка:</h6>
+                    <button class="btn btn-secondary btn-sm" onclick="clearResults()">Очистить результаты</button>
+                    <button class="btn btn-secondary btn-sm" onclick="resetCounters()">Сбросить счетчики</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-bug"></i> Сценарии тестирования AJAX</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Позитивные тесты:</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="ajax1">
+                        <label class="form-check-label" for="ajax1">Успешный GET запрос</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="ajax2">
+                        <label class="form-check-label" for="ajax2">Успешный POST запрос</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="ajax3">
+                        <label class="form-check-label" for="ajax3">Корректный JSON ответ</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="ajax4">
+                        <label class="form-check-label" for="ajax4">Обработка больших данных</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5>Негативные тесты:</h5>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="ajax5">
+                        <label class="form-check-label" for="ajax5">404 ошибка</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="ajax6">
+                        <label class="form-check-label" for="ajax6">500 ошибка</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="ajax7">
+                        <label class="form-check-label" for="ajax7">Таймаут запроса</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="ajax8">
+                        <label class="form-check-label" for="ajax8">Невалидный JSON</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для детальных результатов -->
+<div class="modal fade" id="ajaxModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Детальные результаты AJAX запроса</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <pre id="ajax-modal-content" class="bg-light p-3 rounded"></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-primary" onclick="copyToClipboard()">Копировать</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let requestCount = 0;
+
+// Основные функции тестирования AJAX
+function testGetRequest() {
+    const url = document.getElementById('ajax-url').value || '/api/test-data';
+    showLoading('ajax-results');
+    
+    testAjax.getData(url, function(error, data) {
+        hideLoading('ajax-results');
+        if (error) {
+            showAjaxResult('Ошибка GET запроса: ' + error.message, 'danger');
+        } else {
+            showAjaxResult('GET запрос выполнен успешно!', 'success');
+            showDetailedResult(data);
+        }
+        updateRequestInfo();
+    });
+}
+
+function testPostRequest() {
+    const url = document.getElementById('ajax-url').value || '/api/test-data';
+    const data = document.getElementById('ajax-data').value || '{"test": "data"}';
+    
+    try {
+        const jsonData = JSON.parse(data);
+        showLoading('ajax-results');
+        
+        testAjax.postData(url, jsonData, function(error, response) {
+            hideLoading('ajax-results');
+            if (error) {
+                showAjaxResult('Ошибка POST запроса: ' + error.message, 'danger');
+            } else {
+                showAjaxResult('POST запрос выполнен успешно!', 'success');
+                showDetailedResult(response);
+            }
+            updateRequestInfo();
+        });
+    } catch (e) {
+        showAjaxResult('Ошибка парсинга JSON: ' + e.message, 'danger');
+    }
+}
+
+function testErrorHandling() {
+    const testUrls = [
+        '/api/nonexistent',
+        '/api/error',
+        'https://httpstat.us/500',
+        'https://httpstat.us/404'
+    ];
+    
+    let results = '<h6>Тестирование обработки ошибок:</h6><ul>';
+    let completed = 0;
+    
+    testUrls.forEach((url, index) => {
+        testAjax.getData(url, function(error, data) {
+            completed++;
+            if (error) {
+                results += `<li>${url}: <span class="text-danger">Ошибка обработана корректно</span></li>`;
+            } else {
+                results += `<li>${url}: <span class="text-success">Запрос выполнен</span></li>`;
+            }
+            
+            if (completed === testUrls.length) {
+                showAjaxResult(results, 'info');
+            }
+        });
+    });
+}
+
+function customAjaxRequest() {
+    const url = document.getElementById('ajax-url').value;
+    const data = document.getElementById('ajax-data').value;
+    
+    if (!url) {
+        showAjaxResult('Пожалуйста, введите URL', 'warning');
+        return;
+    }
+    
+    if (data) {
+        testPostRequest();
+    } else {
+        testGetRequest();
+    }
+}
+
+function testApiEndpoint(endpoint) {
+    document.getElementById('ajax-url').value = endpoint;
+    testGetRequest();
+}
+
+function testPostEndpoint() {
+    const testData = {
+        timestamp: new Date().toISOString(),
+        test: true,
+        data: 'Тестовые данные'
+    };
+    
+    document.getElementById('ajax-data').value = JSON.stringify(testData, null, 2);
+    testPostRequest();
+}
+
+// Нагрузочное тестирование
+function loadTest(count) {
+    showAjaxResult(`Запуск нагрузочного тестирования: ${count} запросов...`, 'info');
+    let completed = 0;
+    let errors = 0;
+    const startTime = Date.now();
+    
+    for (let i = 0; i < count; i++) {
+        testAjax.getData('/api/test-data', function(error, data) {
+            completed++;
+            if (error) errors++;
+            
+            if (completed === count) {
+                const endTime = Date.now();
+                const duration = endTime - startTime;
+                const result = `
+                    <h6>Результаты нагрузочного тестирования:</h6>
+                    <ul>
+                        <li>Всего запросов: ${count}</li>
+                        <li>Успешных: ${count - errors}</li>
+                        <li>Ошибок: ${errors}</li>
+                        <li>Время выполнения: ${duration}мс</li>
+                        <li>Среднее время: ${Math.round(duration / count)}мс</li>
+                    </ul>
+                `;
+                showAjaxResult(result, errors > 0 ? 'warning' : 'success');
+            }
+        });
+    }
+}
+
+// Тестирование таймаутов
+function testTimeout(timeout) {
+    showAjaxResult(`Тестирование таймаута ${timeout}мс...`, 'info');
+    
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
+    
+    fetch('/api/test-data', { signal: controller.signal })
+        .then(response => response.json())
+        .then(data => {
+            clearTimeout(timeoutId);
+            showAjaxResult(`Запрос выполнен за ${timeout}мс`, 'success');
+        })
+        .catch(error => {
+            clearTimeout(timeoutId);
+            if (error.name === 'AbortError') {
+                showAjaxResult(`Запрос отменен по таймауту ${timeout}мс`, 'warning');
+            } else {
+                showAjaxResult(`Ошибка: ${error.message}`, 'danger');
+            }
+        });
+}
+
+// Тестирование ошибок
+function test404Error() {
+    testAjax.getData('/api/nonexistent', function(error, data) {
+        if (error) {
+            showAjaxResult('404 ошибка обработана корректно', 'success');
+        } else {
+            showAjaxResult('404 ошибка не обработана', 'danger');
+        }
+    });
+}
+
+function test500Error() {
+    testAjax.getData('/test-scenarios/errors?type=500', function(error, data) {
+        if (error) {
+            showAjaxResult('500 ошибка обработана корректно', 'success');
+        } else {
+            showAjaxResult('500 ошибка не обработана', 'danger');
+        }
+    });
+}
+
+function testNetworkError() {
+    testAjax.getData('https://nonexistent-domain-12345.com/api', function(error, data) {
+        if (error) {
+            showAjaxResult('Сетевая ошибка обработана корректно', 'success');
+        } else {
+            showAjaxResult('Сетевая ошибка не обработана', 'danger');
+        }
+    });
+}
+
+// Вспомогательные функции
+function showAjaxResult(message, type) {
+    const resultsDiv = document.getElementById('ajax-results');
+    const alertClass = type === 'success' ? 'alert-success' : 
+                      type === 'warning' ? 'alert-warning' : 
+                      type === 'danger' ? 'alert-danger' : 'alert-info';
+    
+    resultsDiv.innerHTML = `<div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>`;
+}
+
+function showDetailedResult(data) {
+    document.getElementById('ajax-modal-content').textContent = JSON.stringify(data, null, 2);
+    testUI.showModal('ajaxModal');
+}
+
+function showLoading(elementId) {
+    const element = document.getElementById(elementId);
+    element.innerHTML = '<div class="loading"></div> Выполняется запрос...';
+}
+
+function hideLoading(elementId) {
+    // Загрузка будет скрыта при получении результата
+}
+
+function updateRequestInfo() {
+    requestCount++;
+    document.getElementById('request-count').textContent = requestCount;
+    document.getElementById('last-request-time').textContent = new Date().toLocaleTimeString();
+    
+    // Проверка статуса соединения
+    if (navigator.onLine) {
+        document.getElementById('connection-status').textContent = 'Онлайн';
+        document.getElementById('connection-status').className = 'badge bg-success';
+    } else {
+        document.getElementById('connection-status').textContent = 'Оффлайн';
+        document.getElementById('connection-status').className = 'badge bg-danger';
+    }
+}
+
+function clearResults() {
+    document.getElementById('ajax-results').innerHTML = '<p class="text-muted">Результаты запросов будут отображаться здесь</p>';
+}
+
+function resetCounters() {
+    requestCount = 0;
+    document.getElementById('request-count').textContent = '0';
+    document.getElementById('last-request-time').textContent = '-';
+}
+
+function copyToClipboard() {
+    const content = document.getElementById('ajax-modal-content').textContent;
+    navigator.clipboard.writeText(content).then(() => {
+        testUI.showNotification('Результат скопирован в буфер обмена', 'success');
+    });
+}
+
+// Инициализация
+document.addEventListener('DOMContentLoaded', function() {
+    // Проверка статуса соединения
+    window.addEventListener('online', () => {
+        document.getElementById('connection-status').textContent = 'Онлайн';
+        document.getElementById('connection-status').className = 'badge bg-success';
+    });
+    
+    window.addEventListener('offline', () => {
+        document.getElementById('connection-status').textContent = 'Оффлайн';
+        document.getElementById('connection-status').className = 'badge bg-danger';
+    });
+    
+    // Сохранение состояния чекбоксов
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        const savedState = localStorage.getItem(checkbox.id);
+        if (savedState === 'true') {
+            checkbox.checked = true;
+        }
+        
+        checkbox.addEventListener('change', function() {
+            localStorage.setItem(this.id, this.checked);
+        });
+    });
+    
+    // Заполнение примера данных
+    document.getElementById('ajax-data').value = JSON.stringify({
+        "test": true,
+        "message": "Тестовые данные",
+        "timestamp": new Date().toISOString()
+    }, null, 2);
+});
+</script>
+{% endblock %}

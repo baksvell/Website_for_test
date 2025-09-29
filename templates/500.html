@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Внутренняя ошибка сервера - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="error-page">
+            <h1 class="display-1 text-danger">500</h1>
+            <h2 class="mb-4">Внутренняя ошибка сервера</h2>
+            <p class="lead mb-4">Произошла непредвиденная ошибка на сервере. Мы работаем над её устранением.</p>
+            
+            <div class="mb-4">
+                <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+                <button class="btn btn-outline-secondary btn-lg" onclick="location.reload()">
+                    <i class="fas fa-sync-alt"></i> Обновить страницу
+                </button>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Что делать:</h5>
+                    <ul class="list-unstyled">
+                        <li>• Попробуйте обновить страницу</li>
+                        <li>• Вернитесь на главную страницу</li>
+                        <li>• Попробуйте позже</li>
+                        <li>• Свяжитесь с администратором</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-bug"></i> Тестирование ошибки 500</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Сценарии тестирования:</h5>
+                    <ul>
+                        <li>Вызов несуществующего API endpoint</li>
+                        <li>Отправка некорректных данных</li>
+                        <li>Перегрузка сервера</li>
+                        <li>Проверка обработки исключений</li>
+                        <li>Тестирование восстановления после ошибки</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Что проверить:</h5>
+                    <ul>
+                        <li>Код ответа HTTP: 500</li>
+                        <li>Отображение понятного сообщения</li>
+                        <li>Логирование ошибки</li>
+                        <li>Не раскрытие технических деталей</li>
+                        <li>Возможность восстановления</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

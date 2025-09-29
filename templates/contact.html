@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}Контакты - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="fas fa-envelope"></i> Связаться с нами</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" class="needs-validation" novalidate>
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.name.label(class="form-label") }}
+                                {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else "")) }}
+                                {% if form.name.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.name.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                {{ form.email.label(class="form-label") }}
+                                {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else "")) }}
+                                {% if form.email.errors %}
+                                    <div class="invalid-feedback">
+                                        {% for error in form.email.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.subject.label(class="form-label") }}
+                        {{ form.subject(class="form-select" + (" is-invalid" if form.subject.errors else "")) }}
+                        {% if form.subject.errors %}
+                            <div class="invalid-feedback">
+                                {% for error in form.subject.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.message.label(class="form-label") }}
+                        {{ form.message(class="form-control" + (" is-invalid" if form.message.errors else ""), rows="5") }}
+                        {% if form.message.errors %}
+                            <div class="invalid-feedback">
+                                {% for error in form.message.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">Минимум 10 символов, максимум 1000</div>
+                    </div>
+
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-primary btn-lg") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> Контактная информация</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6><i class="fas fa-envelope"></i> Email</h6>
+                    <p>info@testsite.com</p>
+                </div>
+                <div class="mb-3">
+                    <h6><i class="fas fa-phone"></i> Телефон</h6>
+                    <p>+7 (999) 123-45-67</p>
+                </div>
+                <div class="mb-3">
+                    <h6><i class="fas fa-map-marker-alt"></i> Адрес</h6>
+                    <p>г. Москва, ул. Тестовая, д. 1</p>
+                </div>
+                <div class="mb-3">
+                    <h6><i class="fas fa-clock"></i> Время работы</h6>
+                    <p>Пн-Пт: 9:00 - 18:00<br>Сб-Вс: 10:00 - 16:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-bug"></i> Сценарии тестирования для контактной формы</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Позитивные тесты:</h5>
+                    <ul>
+                        <li>Отправка формы с валидными данными</li>
+                        <li>Проверка сохранения сообщения в базе данных</li>
+                        <li>Проверка уведомления об успешной отправке</li>
+                        <li>Проверка очистки формы после отправки</li>
+                        <li>Проверка различных типов сообщений</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Негативные тесты:</h5>
+                    <ul>
+                        <li>Отправка с пустыми полями</li>
+                        <li>Отправка с невалидным email</li>
+                        <li>Отправка с коротким сообщением</li>
+                        <li>Отправка с длинным сообщением</li>
+                        <li>Отправка с невалидными символами</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Граничные значения:</h5>
+                    <ul>
+                        <li>Имя: 2 символа (минимум)</li>
+                        <li>Имя: 50 символов (максимум)</li>
+                        <li>Сообщение: 10 символов (минимум)</li>
+                        <li>Сообщение: 1000 символов (максимум)</li>
+                        <li>Email: различные форматы</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Тесты безопасности:</h5>
+                    <ul>
+                        <li>XSS атаки в полях ввода</li>
+                        <li>SQL инъекции</li>
+                        <li>Проверка CSRF токена</li>
+                        <li>Валидация на сервере</li>
+                        <li>Ограничение частоты отправки</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-lightbulb"></i> Советы по тестированию</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Тестирование валидации:</h6>
+                        <ul>
+                            <li>Проверьте все обязательные поля</li>
+                            <li>Тестируйте форматы email</li>
+                            <li>Проверьте ограничения длины</li>
+                            <li>Тестируйте специальные символы</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Тестирование UX:</h6>
+                        <ul>
+                            <li>Проверьте удобство заполнения</li>
+                            <li>Тестируйте на мобильных устройствах</li>
+                            <li>Проверьте сообщения об ошибках</li>
+                            <li>Тестируйте доступность</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Автоматизация:</h6>
+                        <ul>
+                            <li>Создайте тесты с Selenium</li>
+                            <li>Используйте API тесты</li>
+                            <li>Настройте CI/CD</li>
+                            <li>Документируйте тесты</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const messageField = document.getElementById('message');
+    const charCounter = document.createElement('div');
+    charCounter.className = 'form-text';
+    charCounter.style.textAlign = 'right';
+    messageField.parentElement.appendChild(charCounter);
+    
+    function updateCharCounter() {
+        const length = messageField.value.length;
+        charCounter.textContent = `${length}/1000 символов`;
+        
+        if (length > 1000) {
+            charCounter.style.color = 'red';
+        } else if (length > 800) {
+            charCounter.style.color = 'orange';
+        } else {
+            charCounter.style.color = 'gray';
+        }
+    }
+    
+    messageField.addEventListener('input', updateCharCounter);
+    updateCharCounter();
+    
+    // Автосохранение в localStorage
+    const form = document.querySelector('form');
+    const formData = JSON.parse(localStorage.getItem('contactForm') || '{}');
+    
+    // Восстановление данных
+    Object.keys(formData).forEach(key => {
+        const field = form.querySelector(`[name="${key}"]`);
+        if (field && field.type !== 'submit') {
+            field.value = formData[key];
+        }
+    });
+    
+    // Сохранение данных при изменении
+    form.addEventListener('input', function(e) {
+        if (e.target.type !== 'submit') {
+            formData[e.target.name] = e.target.value;
+            localStorage.setItem('contactForm', JSON.stringify(formData));
+        }
+    });
+    
+    // Очистка при успешной отправке
+    form.addEventListener('submit', function() {
+        localStorage.removeItem('contactForm');
+    });
+});
+</script>
+{% endblock %}

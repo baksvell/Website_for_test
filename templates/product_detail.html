@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="card-title">{{ product.name }}</h1>
+                <div class="mb-3">
+                    <span class="badge bg-primary">{{ product.category }}</span>
+                    {% if product.in_stock %}
+                        <span class="badge bg-success">В наличии</span>
+                    {% else %}
+                        <span class="badge bg-danger">Нет в наличии</span>
+                    {% endif %}
+                </div>
+                <p class="card-text">{{ product.description }}</p>
+                <h3 class="text-primary">{{ product.price }} ₽</h3>
+                
+                <div class="mt-4">
+                    <button class="btn btn-primary btn-lg" onclick="addToCart({{ product.id }})" {{ 'disabled' if not product.in_stock else '' }}>
+                        <i class="fas fa-cart-plus"></i> Добавить в корзину
+                    </button>
+                    <button class="btn btn-outline-secondary btn-lg" onclick="addToWishlist({{ product.id }})">
+                        <i class="fas fa-heart"></i> В избранное
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> Информация о товаре</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <td><strong>ID товара:</strong></td>
+                        <td>{{ product.id }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Категория:</strong></td>
+                        <td>{{ product.category }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Цена:</strong></td>
+                        <td>{{ product.price }} ₽</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Наличие:</strong></td>
+                        <td>
+                            {% if product.in_stock %}
+                                <span class="text-success">В наличии ({{ product.stock_quantity }} шт.)</span>
+                            {% else %}
+                                <span class="text-danger">Нет в наличии</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-comments"></i> Отзывы</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Добавить отзыв:</h6>
+                    <form id="review-form">
+                        <div class="mb-3">
+                            <label for="review-rating" class="form-label">Оценка:</label>
+                            <select class="form-select" id="review-rating" required>
+                                <option value="">Выберите оценку</option>
+                                <option value="5">5 - Отлично</option>
+                                <option value="4">4 - Хорошо</option>
+                                <option value="3">3 - Удовлетворительно</option>
+                                <option value="2">2 - Плохо</option>
+                                <option value="1">1 - Очень плохо</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="review-text" class="form-label">Отзыв:</label>
+                            <textarea class="form-control" id="review-text" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Добавить отзыв</button>
+                    </form>
+                </div>
+                
+                <div id="reviews-list">
+                    <div class="review-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between">
+                            <h6>Анонимный пользователь</h6>
+                            <div>
+                                <span class="text-warning">★★★★★</span>
+                                <small class="text-muted">5.0</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">Отличный товар! Рекомендую к покупке.</p>
+                        <small class="text-muted">2 дня назад</small>
+                    </div>
+                    
+                    <div class="review-item mb-3 p-3 border rounded">
+                        <div class="d-flex justify-content-between">
+                            <h6>Покупатель</h6>
+                            <div>
+                                <span class="text-warning">★★★★☆</span>
+                                <small class="text-muted">4.0</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">Хорошее качество, быстрая доставка.</p>
+                        <small class="text-muted">1 неделю назад</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-bug"></i> Сценарии тестирования страницы товара</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Функциональное тестирование:</h5>
+                    <ul>
+                        <li>Отображение информации о товаре</li>
+                        <li>Добавление в корзину</li>
+                        <li>Добавление в избранное</li>
+                        <li>Добавление отзывов</li>
+                        <li>Навигация назад к каталогу</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Негативные тесты:</h5>
+                    <ul>
+                        <li>Просмотр несуществующего товара</li>
+                        <li>Добавление в корзину недоступного товара</li>
+                        <li>Отправка пустого отзыва</li>
+                        <li>XSS в отзывах</li>
+                        <li>SQL инъекции в параметрах</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5><i class="fas fa-arrow-left"></i> Навигация</h5>
+                <a href="{{ url_for('products') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left"></i> Вернуться к каталогу
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function addToCart(productId) {
+    testUI.showNotification('Товар добавлен в корзину!', 'success');
+}
+
+function addToWishlist(productId) {
+    testUI.showNotification('Товар добавлен в избранное!', 'info');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const reviewForm = document.getElementById('review-form');
+    
+    reviewForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const rating = document.getElementById('review-rating').value;
+        const text = document.getElementById('review-text').value;
+        
+        if (!rating || !text.trim()) {
+            testUI.showNotification('Пожалуйста, заполните все поля', 'warning');
+            return;
+        }
+        
+        // Добавляем новый отзыв
+        const reviewsList = document.getElementById('reviews-list');
+        const newReview = document.createElement('div');
+        newReview.className = 'review-item mb-3 p-3 border rounded';
+        newReview.innerHTML = `
+            <div class="d-flex justify-content-between">
+                <h6>Новый пользователь</h6>
+                <div>
+                    <span class="text-warning">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</span>
+                    <small class="text-muted">${rating}.0</small>
+                </div>
+            </div>
+            <p class="mb-0">${text}</p>
+            <small class="text-muted">Только что</small>
+        `;
+        
+        reviewsList.insertBefore(newReview, reviewsList.firstChild);
+        
+        // Очищаем форму
+        reviewForm.reset();
+        
+        testUI.showNotification('Отзыв добавлен!', 'success');
+    });
+});
+</script>
+{% endblock %}

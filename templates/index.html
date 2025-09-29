@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Сайт для практики тестирования{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+            <h1 class="display-4">Добро пожаловать на сайт для практики тестирования!</h1>
+            <p class="lead">Этот сайт создан специально для изучения различных аспектов тестирования веб-приложений.</p>
+            <hr class="my-4">
+            <p>Здесь вы можете практиковать функциональное, UI, API и другие виды тестирования.</p>
+            <a class="btn btn-light btn-lg" href="{{ url_for('test_scenarios') }}" role="button">Начать тестирование</a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-user-plus"></i> Регистрация и авторизация</h5>
+                <p class="card-text">Практикуйте тестирование форм регистрации, логина и управления пользователями.</p>
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Регистрация</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary">Вход</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-shopping-cart"></i> Каталог товаров</h5>
+                <p class="card-text">Тестируйте функциональность каталога, поиска и фильтрации товаров.</p>
+                <a href="{{ url_for('products') }}" class="btn btn-primary">Перейти к товарам</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-envelope"></i> Обратная связь</h5>
+                <p class="card-text">Практикуйте тестирование форм обратной связи и валидации данных.</p>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Связаться с нами</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="test-section">
+            <h3><i class="fas fa-flask"></i> Доступные сценарии тестирования</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Функциональное тестирование</h5>
+                    <ul>
+                        <li>Тестирование форм (регистрация, логин, контакты)</li>
+                        <li>Валидация данных</li>
+                        <li>Навигация по сайту</li>
+                        <li>Поиск и фильтрация</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>UI/UX тестирование</h5>
+                    <ul>
+                        <li>Адаптивность дизайна</li>
+                        <li>Интерактивные элементы</li>
+                        <li>Модальные окна</li>
+                        <li>Уведомления и алерты</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>API тестирование</h5>
+                    <ul>
+                        <li>REST API endpoints</li>
+                        <li>JSON ответы</li>
+                        <li>Обработка ошибок</li>
+                        <li>AJAX запросы</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Тестирование безопасности</h5>
+                    <ul>
+                        <li>Валидация входных данных</li>
+                        <li>Обработка ошибок</li>
+                        <li>Сессии и авторизация</li>
+                        <li>XSS и SQL инъекции</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-info-circle"></i> Информация о сайте</h5>
+            </div>
+            <div class="card-body">
+                <p>Этот сайт содержит различные элементы и функции, которые позволяют практиковать:</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Технологии:</h6>
+                        <ul>
+                            <li>Flask (Python)</li>
+                            <li>Bootstrap 5</li>
+                            <li>SQLite</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Элементы для тестирования:</h6>
+                        <ul>
+                            <li>Формы с валидацией</li>
+                            <li>База данных</li>
+                            <li>AJAX запросы</li>
+                            <li>Модальные окна</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Типы тестов:</h6>
+                        <ul>
+                            <li>Smoke тесты</li>
+                            <li>Regression тесты</li>
+                            <li>Integration тесты</li>
+                            <li>UI тесты</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
