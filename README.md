@@ -43,7 +43,7 @@
 ### Установка
 ```bash
 # Клонируйте репозиторий
-git clone (https://github.com/baksvell/Website_for_test.git)
+git clone https://github.com/baksvell/Website_for_test.git
 cd website_for_test
 
 # Установите зависимости
