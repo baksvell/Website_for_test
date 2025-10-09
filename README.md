@@ -53,9 +53,21 @@
 
 #### Backend
 ```bash
+<<<<<<< HEAD
 cd backend
 pip install -r requirements.txt
 uvicorn main:app --reload
+=======
+# Клонируйте репозиторий
+git clone https://github.com/baksvell/Website_for_test.git
+cd website_for_test
+
+# Установите зависимости
+poetry install
+
+# Запустите приложение
+poetry run python app.py
+>>>>>>> e0c99867b3f5f46d85dc7ea682ca2a6ef3357deb
 ```
 
 #### Frontend
